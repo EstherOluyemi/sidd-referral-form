@@ -1,1 +1,520 @@
-<p>referral-form works!</p>
+
+<div class="min-h-screen bg-[#F8FAFC] px-4 py-12 sm:px-6 lg:py-16">
+  <main class="mx-auto max-w-3xl">
+    <header class="mb-10">
+      <div class="mb-3 flex items-center gap-3">
+        <img
+          src="/referral-growth-mark.png"
+          alt=""
+          aria-hidden="true"
+          class="h-10 w-10 object-contain"
+        />
+        <span class="text-xl font-bold tracking-tight text-[#172554]">
+          Referral Portal
+        </span>
+      </div>
+      <p class="text-sm text-slate-500">
+        Connecting businesses to better opportunities.
+      </p>
+    </header>
+
+    <section class="mb-8">
+      <p class="mb-2 text-sm font-semibold tracking-wide text-[#2563EB]">
+        BUSINESS REFERRAL
+      </p>
+      <h1 class="text-3xl font-bold tracking-tight text-[#172554] sm:text-4xl">
+        Refer a business
+      </h1>
+      <p class="mt-3 max-w-xl text-sm leading-6 text-slate-500 sm:text-base">
+        Know a business that could benefit from our services?
+        Help us connect with them by completing this form.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+
+      @if (currentStep !== 4) {
+        <div class="mb-10">
+          <div class="mb-3 flex items-center justify-between text-xs font-medium text-slate-500">
+            <span>Step {{ currentStep }} of 3</span>
+            <span>
+              {{ currentStep === 1 ? '33%' : currentStep === 2 ? '66%' : '100%' }}
+              completed
+            </span>
+          </div>
+
+          <div class="flex gap-2">
+            <div
+              class="h-1.5 flex-1 rounded-full"
+              [style.backgroundColor]="currentStep >= 1 ? '#2563EB' : '#F1F5F9'"
+            ></div>
+            <div
+              class="h-1.5 flex-1 rounded-full"
+              [style.backgroundColor]="currentStep >= 2 ? '#2563EB' : '#F1F5F9'"
+            ></div>
+            <div
+              class="h-1.5 flex-1 rounded-full"
+              [style.backgroundColor]="currentStep >= 3 ? '#2563EB' : '#F1F5F9'"
+            ></div>
+          </div>
+        </div>
+      }
+
+      @if (currentStep === 1) {
+        <div class="mb-8">
+          <h2 class="text-xl font-semibold text-[#172554]">Your details</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-500">
+            First, tell us a little about yourself so we know who is making this referral.
+          </p>
+        </div>
+
+        <form
+          [formGroup]="referralForm.controls.referrer"
+          (ngSubmit)="continue()"
+          novalidate
+          class="space-y-5"
+        >
+          <div>
+            <label for="fullName" class="mb-2 block text-sm font-medium text-slate-700">
+              Full name
+            </label>
+            <input
+              id="fullName"
+              type="text"
+              formControlName="fullName"
+              autocomplete="name"
+              placeholder="Enter your full name"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#DBEAFE]"
+            />
+            @if (
+              referralForm.controls.referrer.controls.fullName.touched &&
+              referralForm.controls.referrer.controls.fullName.hasError('required')
+            ) {
+              <p class="mt-2 text-xs text-red-600" role="alert">
+                Please enter your full name.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="referrerEmail" class="mb-2 block text-sm font-medium text-slate-700">
+              Email address
+            </label>
+            <input
+              id="referrerEmail"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#DBEAFE]"
+            />
+            @if (
+              referralForm.controls.referrer.controls.email.touched &&
+              referralForm.controls.referrer.controls.email.hasError('required')
+            ) {
+              <p class="mt-2 text-xs text-red-600" role="alert">
+                Please enter your email address.
+              </p>
+            } @else if (
+              referralForm.controls.referrer.controls.email.touched &&
+              referralForm.controls.referrer.controls.email.hasError('email')
+            ) {
+              <p class="mt-2 text-xs text-red-600" role="alert">
+                Please enter a valid email address.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="referrerPhone" class="mb-2 block text-sm font-medium text-slate-700">
+              Phone number
+            </label>
+            <input
+              id="referrerPhone"
+              type="tel"
+              formControlName="phoneNumber"
+              autocomplete="tel"
+              placeholder="08012345678"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#DBEAFE]"
+            />
+            @if (
+              referralForm.controls.referrer.controls.phoneNumber.touched &&
+              referralForm.controls.referrer.controls.phoneNumber.hasError('required')
+            ) {
+              <p class="mt-2 text-xs text-red-600" role="alert">
+                Please enter your phone number.
+              </p>
+            } @else if (
+              referralForm.controls.referrer.controls.phoneNumber.touched &&
+              referralForm.controls.referrer.controls.phoneNumber.hasError('invalidNigerianPhone')
+            ) {
+              <p class="mt-2 text-xs text-red-600" role="alert">
+                Enter a valid Nigerian phone number.
+              </p>
+            }
+          </div>
+
+          <div class="border-t border-slate-100 pt-6">
+            <button
+              type="submit"
+              class="flex w-full items-center justify-center rounded-xl bg-[#172554] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:ring-offset-2 sm:ml-auto sm:w-auto sm:min-w-40"
+            >
+              Continue
+              <svg class="ml-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+      } @else if (currentStep === 2) {
+        <div class="mb-8">
+          <h2 class="text-xl font-semibold text-[#172554]">Business details</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-500">
+            Tell us about the business you would like to refer.
+          </p>
+        </div>
+
+        <form
+          [formGroup]="referralForm.controls.business"
+          (ngSubmit)="continueToReview()"
+          novalidate
+          class="space-y-5"
+        >
+          <div>
+            <label for="businessName" class="mb-2 block text-sm font-medium text-slate-700">
+              Business name
+            </label>
+            <input
+              id="businessName"
+              type="text"
+              formControlName="businessName"
+              placeholder="Enter the business name"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#DBEAFE]"
+            />
+            @if (
+              referralForm.controls.business.controls.businessName.touched &&
+              referralForm.controls.business.controls.businessName.hasError('required')
+            ) {
+              <p class="mt-2 text-xs text-red-600" role="alert">
+                Please enter the business name.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="businessEmail" class="mb-2 block text-sm font-medium text-slate-700">
+              Business email
+            </label>
+            <input
+              id="businessEmail"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              placeholder="business@example.com"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#DBEAFE]"
+            />
+            @if (
+              referralForm.controls.business.controls.email.touched &&
+              referralForm.controls.business.controls.email.hasError('required')
+            ) {
+              <p class="mt-2 text-xs text-red-600" role="alert">
+                Please enter the business email.
+              </p>
+            } @else if (
+              referralForm.controls.business.controls.email.touched &&
+              referralForm.controls.business.controls.email.hasError('email')
+            ) {
+              <p class="mt-2 text-xs text-red-600" role="alert">
+                Please enter a valid email address.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="businessPhone" class="mb-2 block text-sm font-medium text-slate-700">
+              Business phone number
+            </label>
+            <input
+              id="businessPhone"
+              type="tel"
+              formControlName="phoneNumber"
+              autocomplete="tel"
+              placeholder="08012345678"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#DBEAFE]"
+            />
+            @if (
+              referralForm.controls.business.controls.phoneNumber.touched &&
+              referralForm.controls.business.controls.phoneNumber.hasError('required')
+            ) {
+              <p class="mt-2 text-xs text-red-600" role="alert">
+                Please enter the business phone number.
+              </p>
+            } @else if (
+              referralForm.controls.business.controls.phoneNumber.touched &&
+              referralForm.controls.business.controls.phoneNumber.hasError('invalidNigerianPhone')
+            ) {
+              <p class="mt-2 text-xs text-red-600" role="alert">
+                Enter a valid Nigerian phone number.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="bvn" class="mb-2 block text-sm font-medium text-slate-700">
+              Business owner's BVN
+            </label>
+            <input
+              id="bvn"
+              type="text"
+              inputmode="numeric"
+              maxlength="11"
+              formControlName="bvn"
+              placeholder="Enter 11-digit BVN"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#DBEAFE]"
+            />
+            <p class="mt-2 text-xs text-slate-400">
+              Enter the 11-digit BVN of the business owner.
+            </p>
+            @if (
+              referralForm.controls.business.controls.bvn.touched &&
+              referralForm.controls.business.controls.bvn.hasError('required')
+            ) {
+              <p class="mt-2 text-xs text-red-600" role="alert">
+                Please enter the BVN.
+              </p>
+            } @else if (
+              referralForm.controls.business.controls.bvn.touched &&
+              referralForm.controls.business.controls.bvn.hasError('invalidBvn')
+            ) {
+              <p class="mt-2 text-xs text-red-600" role="alert">
+                BVN must contain exactly 11 digits.
+              </p>
+            }
+          </div>
+
+          <div class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:justify-between">
+            <button
+              type="button"
+              (click)="goBack()"
+              class="flex items-center justify-center rounded-xl border border-slate-200 px-5 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:ring-offset-2 sm:min-w-36"
+            >
+              <svg class="mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="m12 19-7-7 7-7" />
+              </svg>
+              Back
+            </button>
+
+            <button
+              type="submit"
+              class="flex items-center justify-center rounded-xl bg-[#172554] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:ring-offset-2 sm:min-w-40"
+            >
+              Review details
+              <svg class="ml-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+      } @else if (currentStep === 3) {
+        <div class="mb-8">
+          <h2 class="text-xl font-semibold text-[#172554]">
+            Review your referral
+          </h2>
+          <p class="mt-2 text-sm leading-6 text-slate-500">
+            Please check that the information below is correct before submitting.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <section class="rounded-xl border border-slate-200 p-5">
+            <div class="mb-5 flex items-center justify-between gap-3">
+              <h3 class="font-semibold text-[#172554]">Your details</h3>
+              <button
+                type="button"
+                (click)="editReferrerDetails()"
+                class="text-sm font-semibold text-[#2563EB] transition hover:text-[#172554]"
+              >
+                Edit
+              </button>
+            </div>
+
+            <dl class="space-y-4">
+              <div>
+                <dt class="text-xs text-slate-500">Full name</dt>
+                <dd class="mt-1 text-sm font-medium text-slate-800">
+                  {{ referralData.referrer.fullName }}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs text-slate-500">Email address</dt>
+                <dd class="mt-1 text-sm font-medium text-slate-800">
+                  {{ referralData.referrer.email }}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs text-slate-500">Phone number</dt>
+                <dd class="mt-1 text-sm font-medium text-slate-800">
+                  {{ referralData.referrer.phoneNumber }}
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="rounded-xl border border-slate-200 p-5">
+            <div class="mb-5 flex items-center justify-between gap-3">
+              <h3 class="font-semibold text-[#172554]">Business details</h3>
+              <button
+                type="button"
+                (click)="editBusinessDetails()"
+                class="text-sm font-semibold text-[#2563EB] transition hover:text-[#172554]"
+              >
+                Edit
+              </button>
+            </div>
+
+            <dl class="space-y-4">
+              <div>
+                <dt class="text-xs text-slate-500">Business name</dt>
+                <dd class="mt-1 text-sm font-medium text-slate-800">
+                  {{ referralData.business.businessName }}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs text-slate-500">Business email</dt>
+                <dd class="mt-1 text-sm font-medium text-slate-800">
+                  {{ referralData.business.email }}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs text-slate-500">Business phone number</dt>
+                <dd class="mt-1 text-sm font-medium text-slate-800">
+                  {{ referralData.business.phoneNumber }}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs text-slate-500">Business owner's BVN</dt>
+                <dd class="mt-1 text-sm font-medium tracking-wider text-slate-800">
+                  {{ maskedBvn }}
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <div class="rounded-xl bg-[#EFF6FF] p-4">
+            <p class="text-sm leading-6 text-[#1E40AF]">
+              Please ensure all the information is accurate. You can edit either section before submitting.
+            </p>
+          </div>
+
+          <div class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:justify-between">
+            <button
+              type="button"
+              (click)="editBusinessDetails()"
+              [disabled]="submitting"
+              class="flex items-center justify-center rounded-xl border border-slate-200 px-5 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <svg class="mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="m12 19-7-7 7-7" />
+              </svg>
+              Back
+            </button>
+
+            <button
+              type="button"
+              (click)="submitReferral()"
+              [disabled]="submitting"
+              class="w-full rounded-xl bg-[#172554] px-6 py-3.5 font-semibold text-white transition hover:bg-[#1e40af] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              @if (submitting) {
+                <span class="flex items-center justify-center gap-2">
+                  <svg
+                    class="h-5 w-5 animate-spin"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      class="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      stroke-width="4"
+                    />
+                    <path
+                      class="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                    />
+                  </svg>
+                  Submitting...
+                </span>
+              } @else {
+                Submit Referral
+              }
+            </button>
+          </div>
+
+          @if (submissionError) {
+            <p class="text-sm text-red-600" role="alert">
+              {{ submissionError }}
+            </p>
+          }
+        </div>
+
+      } @else if (currentStep === 4) {
+        <div class="py-6 text-center sm:py-10">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
+            <svg
+              class="h-8 w-8 text-green-600"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+          </div>
+
+          <h2 class="mt-6 text-2xl font-bold text-[#172554]">
+            Referral submitted!
+          </h2>
+
+          <p class="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-500">
+            {{ submissionMessage }}
+          </p>
+
+          <div class="mt-8 rounded-xl bg-[#EFF6FF] p-5">
+            <p class="text-sm font-medium text-slate-600">
+              Your referral reference number
+            </p>
+            <p class="mt-2 break-all text-xl font-bold tracking-wide text-[#172554]">
+              {{ referenceNumber }}
+            </p>
+          </div>
+
+          <p class="mt-6 text-sm text-slate-500">
+            Please keep this reference number for your records.
+          </p>
+        </div>
+      }
+
+    </section>
+
+    <footer class="mt-6 text-center text-xs text-slate-400">
+      Your information will be handled securely.
+    </footer>
+  </main>
+</div>
